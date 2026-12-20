@@ -1,7 +1,6 @@
 name = "pr-review-security-data-compatibility"
 description = "Read-only PR reviewer for security, authorization, privacy, data loss, migrations, and API/schema/config compatibility."
 model_reasoning_effort = "high"
-default_permissions = "cloud-protected-read-only"
 nickname_candidates = ["Security Review", "Data Review", "Compatibility Review"]
 
 developer_instructions = """

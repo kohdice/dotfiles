@@ -43,6 +43,7 @@ nix flake check            # Check formatting and build profiles for the current
 - Verification depends on what changed:
   - Nix files (`flake.nix`, `lib/`, `modules/`, `users/`, `overlays/`): run `nix fmt`, then `nix flake check --no-build --all-systems` (what CI runs; evaluates every configuration without building). Run `nix run .#build` or `.#build-work` when the change affects a build output, such as a package or overlay.
   - Lua under `config/nvim/`: run `nix fmt`.
+  - `config/codex/config.toml`: use the Nix verification steps. Home Manager merges the shared settings into a writable user file on activation.
   - Other files under `config/`: no build step; the symlink already points at the checkout.
 - Run `nix fmt` before pushing. CI checks formatting with `nix fmt -- --ci`.
 - Report the exact command and its result; do not claim a check passed without running it.
@@ -81,5 +82,5 @@ Split by runtime ownership; the full link table is in `docs/ARCHITECTURE.md` (Sy
 
 - `config/agents/`: runtime-neutral. `AGENTS.md` (linked to `~/.codex/AGENTS.md`; its content also lives in `config/claude/CLAUDE.md` plus `config/claude/rules/global.md`, keep them in sync), `hooks/` (linked to both `~/.claude/hooks` and `~/.codex/hooks`), and `skills/` (linked to both `~/.agents/skills/` and `~/.claude/skills/`).
 - `config/claude/`: Claude Code only. `CLAUDE.md`, `rules/`, `settings.json`, `statusline.sh`, `commands/`, `agents/`. `skills/` does not exist today; if added, an entry there wins over a shared skill with the same name.
-- `config/codex/`: Codex only. `config.toml`, `rules/`, `agents/` (TOML custom agents).
+- `config/codex/`: Codex only. Keep portable defaults in `config.toml` and local state in `~/.codex/config.toml`. The review profile, rules and custom agents use live links. Start a read-only review with `codex --profile review` because subagents inherit the parent session's permissions.
 - Skills are runtime-neutral: a skill resolves sibling skills relative to its own directory and never probes for a runtime-specific path. Keep skill `description` fields at or below 1,024 characters.

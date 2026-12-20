@@ -3,6 +3,7 @@
 {
   imports = [
     ./bash.nix
+    ./codex.nix
     ./direnv.nix
     ./eza.nix
     ./gh.nix

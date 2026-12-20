@@ -1,7 +1,6 @@
 name = "pr-review-bug-logic-convention"
 description = "Read-only PR reviewer for bugs, logic errors, edge cases, control flow, and repository convention violations."
 model_reasoning_effort = "high"
-default_permissions = "cloud-protected-read-only"
 nickname_candidates = ["Logic Review", "Bug Review", "Convention Review"]
 
 developer_instructions = """

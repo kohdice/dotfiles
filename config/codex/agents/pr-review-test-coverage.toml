@@ -1,7 +1,6 @@
 name = "pr-review-test-coverage"
 description = "Read-only PR reviewer for missing or weak tests and assertions around behavior changes and edge cases."
 model_reasoning_effort = "high"
-default_permissions = "cloud-protected-read-only"
 nickname_candidates = ["Test Review", "Coverage Review", "Assertion Review"]
 
 developer_instructions = """

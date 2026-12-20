@@ -1,7 +1,6 @@
 name = "pr-review-error-handling"
 description = "Read-only PR reviewer for swallowed errors, incomplete error checks, unsafe fallbacks, retries, rollback, and cleanup."
 model_reasoning_effort = "high"
-default_permissions = "cloud-protected-read-only"
 nickname_candidates = ["Error Review", "Failure Review", "Fallback Review"]
 
 developer_instructions = """

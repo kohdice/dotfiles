@@ -1,7 +1,6 @@
 name = "pr-review-comment-accuracy"
 description = "Read-only PR reviewer for stale, misleading, or inaccurate comments, docs, names, examples, and explanatory text."
 model_reasoning_effort = "high"
-default_permissions = "cloud-protected-read-only"
 nickname_candidates = ["Comment Review", "Docs Review", "Accuracy Review"]
 
 developer_instructions = """

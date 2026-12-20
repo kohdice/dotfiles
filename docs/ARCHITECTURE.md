@@ -31,18 +31,19 @@ Criteria for deciding whether an application config is managed as a Nix module
 
 ### Current Layout
 
-| App           | Method  | Reason                                      |
-| ------------- | ------- | ------------------------------------------- |
-| git, jj       | Nix     | `user.*` injection, 100% declarative        |
-| zsh, bash     | Nix     | `home.sessionPath` integration is required  |
-| ssh           | Nix     | host entries fit declarative management     |
-| claude, codex | Symlink | config files are edited directly and often  |
-| tmux          | Symlink | only ~20% declarative, needs file splitting |
-| neovim        | Symlink | Lua language, no home-manager integration   |
-| ghostty       | Symlink | no home-manager integration                 |
-| pure          | Nix     | Zsh prompt integration, packaged by nixpkgs |
-| lazygit       | Symlink | no home-manager integration                 |
-| karabiner     | Symlink | JSON config, macOS only                     |
+| App       | Method        | Reason                                                   |
+| --------- | ------------- | -------------------------------------------------------- |
+| git, jj   | Nix           | `user.*` injection, 100% declarative                     |
+| zsh, bash | Nix           | `home.sessionPath` integration is required               |
+| ssh       | Nix           | host entries fit declarative management                  |
+| claude    | Symlink       | config files are edited directly and often               |
+| codex     | Nix + Symlink | `mutableSettings` preserves local state in `config.toml` |
+| tmux      | Symlink       | only ~20% declarative, needs file splitting              |
+| neovim    | Symlink       | Lua language, no home-manager integration                |
+| ghostty   | Symlink       | no home-manager integration                              |
+| pure      | Nix           | Zsh prompt integration, packaged by nixpkgs              |
+| lazygit   | Symlink       | no home-manager integration                              |
+| karabiner | Symlink       | JSON config, macOS only                                  |
 
 ## GUI Application Policy: Homebrew Cask vs nixpkgs
 
@@ -114,7 +115,7 @@ Agent-related files are split by runtime ownership:
 | `config/claude/settings.json` | `~/.claude/settings.json`                     |
 | `config/claude/statusline.sh` | `~/.claude/statusline.sh`                     |
 | `config/codex/agents/*`       | `~/.codex/agents/*`                           |
-| `config/codex/config.toml`    | `~/.codex/config.toml`                        |
+| `config/codex/review.config.toml` | `~/.codex/review.config.toml`               |
 | `config/codex/rules/`         | `~/.codex/rules/`                             |
 
 ### ~/.config (xdg.configFile)

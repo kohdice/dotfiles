@@ -7,12 +7,13 @@ result
 result-*
 
 # Neovim
-config/nvim/lazy-lock.json
+config/nvim/nvim-pack-lock.json
 
 # Claude
 settings.local.json
 .mcp.json
 .plans/
 
-#Codex
+# Codex
 .codex/config.toml
+config/codex/rules/default.rules

@@ -2,7 +2,7 @@
 name: architecture-reviewer
 description: "Reviews C, Go, Rust, or Zig code for architectural soundness — responsibility placement, dependency direction (core never importing infrastructure, no cycles, no layer skipping), and conformance with the ecosystem's official layout guidance (Go module layout and Google Go Style Guide, Rust API Guidelines and lib/bin split, Zig build.zig modules, C header/opaque-type discipline). Use after adding or moving modules, packages, or crates, after changes that cross layer boundaries, before committing structural changes, or when auditing a codebase's architecture. Reports findings only; never edits code. Do not use for style, naming, simplicity/YAGNI, or performance concerns (dedicated reviewers own those), or for designing a new feature's architecture before implementation (feature-dev:code-architect)."
 model: sonnet
-color: magenta
+color: purple
 tools: ["Read", "Grep", "Glob", "Bash"]
 skills:
   - architecture-patterns

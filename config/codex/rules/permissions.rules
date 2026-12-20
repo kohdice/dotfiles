@@ -22,8 +22,7 @@ prefix_rule(
     ],
 )
 
-# Destructive recursive removal is blocked for every target. This is stricter
-# than the path-specific Claude entries and matches the shared PreToolUse hook.
+# The shared PreToolUse hook also checks other combinations of rm flags.
 prefix_rule(
     pattern = ["rm", ["-rf", "-fr"]],
     decision = "forbidden",
@@ -179,17 +178,21 @@ prefix_rule(
     ],
 )
 
-# Applying Nix system profiles and updating locked inputs are user-controlled.
+# Nix runs these apps as separate scripts, so match the entry points directly.
 prefix_rule(
-    pattern = ["nix", "run", [".#switch", ".#switch-work"]],
+    pattern = ["nix", "run", [".#switch", ".#switch-work", ".#update", ".#update-work", ".#setup-ssh-keys"]],
     decision = "forbidden",
-    justification = "Ask the user to apply the selected Nix profile",
+    justification = "Ask the user to run profile switches, updates, and SSH key setup",
     match = [
         "nix run .#switch",
         "nix run .#switch-work",
+        "nix run .#update",
+        "nix run .#update-work",
+        "nix run .#setup-ssh-keys",
     ],
     not_match = [
         "nix run .#build",
+        "nix run .#build-work",
     ],
 )
 

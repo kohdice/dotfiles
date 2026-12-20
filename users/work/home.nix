@@ -7,5 +7,6 @@
     ssm-session-manager-plugin
     google-cloud-sdk
     gws
+    ffmpeg
   ];
 }

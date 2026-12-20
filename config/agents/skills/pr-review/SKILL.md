@@ -49,7 +49,7 @@ Do not use when:
    WORKTREE="$(bash "$SKILL_DIR/scripts/pr-worktree.sh" setup "$PR" | tail -n1)"
    ```
 
-3. **Fan out the review**: Dispatch read-only reviewer sub-agents in parallel, one per lens, each pointed at `$WORKTREE` and `$PR`. See `references/review-lenses.md` for the lens catalog (including named agents), the dispatch contract, and the findings schema. Hard constraints on every sub-agent (state them in each dispatch):
+3. **Run the lenses**: Select lenses per `references/review-lenses.md`, then choose the mode. **Direct** — the parent applies the lenses itself in one pass — when the PR touches only a handful of files and few lenses apply. **Delegated** — read-only reviewer sub-agents in parallel, one per lens, each pointed at `$WORKTREE` and `$PR` — when the diff is larger, spans several languages, or independent perspectives matter. Say in the review summary which mode ran. See `references/review-lenses.md` for the lens catalog (including named agents), the dispatch contract, and the findings schema. Hard constraints on every sub-agent (state them in each dispatch; a direct pass is bound by the same constraints):
    - **Read-only**: no file edits, no worktree create/remove, no push.
    - **No GitHub writes**: no `gh pr review` / `gh pr comment` / `gh api` writes. Read-only gh (`gh pr diff`, `gh pr view`) is fine.
    - **No CI work**: do not run tests, formatters, linters, or builds.

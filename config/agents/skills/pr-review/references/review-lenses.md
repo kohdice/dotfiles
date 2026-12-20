@@ -1,6 +1,6 @@
 # Review lenses and the dispatch contract
 
-Detailed material for SKILL.md workflow step 3 (fan out the review). Defines the review lenses, the named agents, the read-only sub-agent dispatch contract, the findings schema sub-agents must return, and how the parent synthesizes them into a single verdict.
+Detailed material for SKILL.md workflow step 3 (run the lenses). Defines the review lenses, the named agents, the read-only sub-agent dispatch contract, the findings schema sub-agents must return, and how the parent synthesizes them into a single verdict.
 
 ## Runtime-aware agent selection
 
@@ -10,7 +10,7 @@ Each lens names its preferred agents. Use the matching named agent when it is lo
 
 ## Lenses
 
-Each lens is a focused review concern. Dispatch one read-only sub-agent per lens, in parallel. These lenses are language-agnostic.
+Each lens is a focused review concern. In delegated mode, dispatch one read-only sub-agent per lens, in parallel; in direct mode (SKILL.md step 3), the parent applies the selected lenses itself, exactly as the inline fallback does. These lenses are language-agnostic.
 
 | Lens | Focus | What counts as a blocker | Preferred named agents |
 | --- | --- | --- | --- |

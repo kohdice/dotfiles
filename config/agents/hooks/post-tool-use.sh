@@ -40,17 +40,8 @@ record_file() {
 
 tool_name=$(jq -r '.tool_name // ""' <<<"$input")
 case $tool_name in
-Edit | Write | MultiEdit)
-  while IFS= read -r file; do
-    record_file "$file"
-  done < <(
-    jq -r '
-      .tool_input
-      | [(.file_path // .filePath // empty),
-         (.edits[]? | .file_path // .filePath // empty)]
-      | .[]
-    ' <<<"$input"
-  )
+Edit | Write)
+  record_file "$(jq -r '.tool_input.file_path // ""' <<<"$input")"
   ;;
 apply_patch)
   patch=$(jq -r '.tool_input.command // ""' <<<"$input")

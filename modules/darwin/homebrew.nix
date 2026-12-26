@@ -5,14 +5,16 @@
     enable = true;
 
     onActivation = {
-      # Avoid implicit `brew update`/`brew upgrade` during switch.
-      # Upgrade manually with `brew upgrade` when desired.
-      autoUpdate = false;
+      # Track the latest Homebrew releases on every switch. Both are needed:
+      # without autoUpdate, upgrade only sees the versions known at the last
+      # manual `brew update`.
+      autoUpdate = true;
       cleanup = "zap";
-      upgrade = false;
+      upgrade = true;
     };
 
     brews = [
+      # Not taken from nixpkgs, whose package lags behind upstream releases.
       "container"
     ];
 

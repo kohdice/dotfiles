@@ -5,11 +5,9 @@ let
   inherit (prev.stdenv.hostPlatform) isDarwin;
 in
 {
-  # TODO: Remove both once nixpkgs builds cmake-format and cmake-lint again
-  # (https://github.com/NixOS/nixpkgs/issues/607189). The Python metadata
-  # check now also runs for applications and rejects these two, whose pname
-  # differs from the project name (cmakelang, cmakelint).
-  cmake-format = prev.cmake-format.overridePythonAttrs { dontCheckPythonMetadata = true; };
+  # TODO: Remove once nixpkgs builds cmake-lint again. The Python metadata
+  # check now also runs for applications and rejects it because its pname
+  # differs from the project name (cmakelint).
   cmake-lint = prev.cmake-lint.overridePythonAttrs { dontCheckPythonMetadata = true; };
 
   # TODO: Remove once gfxstream builds with the default clang on aarch64-darwin.
@@ -24,10 +22,6 @@ in
       })
     else
       prev.gfxstream;
-
-  # TODO: Remove once lldb 23 builds on aarch64-darwin. Its link step fails
-  # with "tool 'codesign' not found"; lldb 21 is still in the binary cache.
-  lldb = if isDarwin then prev.lldb_21 else prev.lldb;
 
   # TODO: Remove once lean4 passes its test suite on aarch64-darwin. 15 Lake
   # tests fail on Hydra at 4.37.1, so the package is absent from the binary
